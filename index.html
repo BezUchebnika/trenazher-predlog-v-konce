@@ -203,8 +203,8 @@ html{scroll-behavior:smooth}
 <script>
 /* Ссылка на видео: вставить, когда ролик выйдет. Пока пусто, на кнопке написано «Скоро на YouTube». */
 const VIDEO='';
-/* Озвучка Артёма: audio/01.mp3 … 22.mp3 в порядке массива Q. Пока записей нет: false, фразу читает голос браузера. */
-const VOICED=false;
+/* Озвучка Артёма: audio/01.mp3 … 22.mp3 в порядке массива Q. Если файл не загрузился, фразу читает голос браузера. */
+const VOICED=true;
 
 /* [русская фраза, уточнение, ответ ([...] голубым), можно и так, частая ошибка (зачёркнута), пояснение]
    Уточнение с «Вам говорят» встаёт над фразой. */
@@ -214,7 +214,7 @@ const Q=[
  ['На что ты смотришь?','',"What are you looking [at]?",'','',''],
  ['Над чем ты работаешь?','',"What are you working [on]?",'','',''],
  ['О ком ты думаешь?','',"Who are you thinking [about]?",'','',''],
- ['Чего мы ждём?','',"What are we waiting [for]?",'','','Ждать по-английски wait for. Пару учим целиком.'],
+ ['Чего ты ждёшь?','',"What are you waiting [for]?",'','','Ждать по-английски wait for. Пару учим целиком.'],
  ['Кого вы ищете?','',"Who are you looking [for]?",'','','Искать по-английски look for.'],
  ['Что ты слушаешь?','',"What are you listening [to]?",'','','Слушать по-английски listen to.'],
  ['Чем ты интересуешься?','',"What are you interested [in]?",'','',''],
@@ -223,7 +223,7 @@ const Q=[
  ['Кому ты это купил(а)?','',"Who did you buy it [for]?",'','','Кому купил значит для кого: I bought it for my wife.'],
  ['На что ты потратил(а) деньги?','',"What did you spend the money [on]?",'','',''],
  ['От кого ты это узнал(а)?','',"Who did you hear that [from]?","Who told you?",'',''],
- ['Для чего эта кнопка?','',"What is this button [for]?","What's this button for?",'',''],
+ ['Для чего эта кнопка?','',"What's this button [for]?","What is this button for?",'',''],
  ['О чём эта книга?','',"What is this book [about]?","What's the book about?",'',''],
  ['От кого эта открытка?','',"Who is this card [from]?","Who's the card from?",'',''],
  ['Из какой ты страны?','',"What country are you [from]?","Where are you from?",'From what country are you?','Как Where are you from, только вместо where стоит what country.'],
