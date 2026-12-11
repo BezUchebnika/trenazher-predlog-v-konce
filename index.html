@@ -2,7 +2,7 @@
 <title>Предлог в конце вопроса: тренажёр</title>
 <meta name="claude:search" content="Тренажёр английских вопросов с предлогом в конце для начинающих. Человек видит русский вопрос, говорит его по-английски, открывает ответ и отмечает, верно ли. Тёмная страница с крупными буквами, карточка на светлом фоне и схема в три шага.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Тренажёр BezUchebnika: 30 английских вопросов, где предлог стоит в конце. Who did you go with? What are you looking for?">
+<meta name="description" content="Тренажёр BezUchebnika: 22 английских вопроса, где предлог стоит в конце. Who did you go with? What are you looking for?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800;900&family=Golos+Text:wght@400;500;600&display=swap">
 <style>
@@ -159,7 +159,7 @@ html{scroll-behavior:smooth}
 
   <section class="floor light" id="train">
     <div class="in">
-      <div class="fhead"><h2 class="d">Тренажёр</h2><p><span id="cnt">30</span> вопросов на каждый день вперемешку. Голубым в ответе выделен предлог, который оказался в конце. Прогресс сохраняется в этом браузере, можно закрыть и вернуться.</p></div>
+      <div class="fhead"><h2 class="d">Тренажёр</h2><p><span id="cnt">22</span> вопроса на каждый день вперемешку. Голубым в ответе выделен предлог, который оказался в конце. Прогресс сохраняется в этом браузере, можно закрыть и вернуться.</p></div>
       <div class="card" id="quiz" aria-live="polite"></div>
     </div>
   </section>
@@ -203,45 +203,37 @@ html{scroll-behavior:smooth}
 <script>
 /* Ссылка на видео: вставить, когда ролик выйдет. Пока пусто, на кнопке написано «Скоро на YouTube». */
 const VIDEO='';
-/* Озвучка Артёма: audio/01.mp3 … 30.mp3 в порядке массива Q. Пока записей нет: false, фразу читает голос браузера. */
+/* Озвучка Артёма: audio/01.mp3 … 22.mp3 в порядке массива Q. Пока записей нет: false, фразу читает голос браузера. */
 const VOICED=false;
 
 /* [русская фраза, уточнение, ответ ([...] голубым), можно и так, частая ошибка (зачёркнута), пояснение]
    Уточнение с «Вам говорят» встаёт над фразой. */
 const Q=[
  ['С кем ты ездил(а) в отпуск?','',"Who did you go on vacation [with]?",'','With who did you go on vacation?','Так поймут, но в разговоре with уезжает в конец, как в обычной фразе: I went on vacation with my son.'],
- ['С кем ты живёшь?','',"Who do you live [with]?",'','',''],
  ['Кому ты звонил(а)?','',"Who did you call?",'','Who did you call to?','Ловушка: call без предлога. I called my son. Значит, и в конце ничего нет.'],
  ['На что ты смотришь?','',"What are you looking [at]?",'','',''],
- ['Над чем ты смеёшься?','',"What are you laughing [at]?",'','',''],
  ['Над чем ты работаешь?','',"What are you working [on]?",'','',''],
  ['О ком ты думаешь?','',"Who are you thinking [about]?",'','',''],
- ['Из-за чего ты волнуешься?','',"What are you worried [about]?",'','',''],
  ['Чего мы ждём?','',"What are we waiting [for]?",'','','Ждать по-английски wait for. Пару учим целиком.'],
  ['Кого вы ищете?','',"Who are you looking [for]?",'','','Искать по-английски look for.'],
  ['Что ты слушаешь?','',"What are you listening [to]?",'','','Слушать по-английски listen to.'],
  ['Чем ты интересуешься?','',"What are you interested [in]?",'','',''],
  ['Чем ты гордишься?','',"What are you proud [of]?",'','','Гордиться по-английски be proud of: I\'m proud of my son.'],
- ['Чего она так боится?','',"What is she so afraid [of]?","What's she so afraid of?",'',''],
  ['Чему ты так радуешься?','',"What are you so happy [about]?",'','',''],
- ['На что ты надеешься?','',"What are you hoping [for]?",'','',''],
  ['Кому ты это купил(а)?','',"Who did you buy it [for]?",'','','Кому купил значит для кого: I bought it for my wife.'],
  ['На что ты потратил(а) деньги?','',"What did you spend the money [on]?",'','',''],
  ['От кого ты это узнал(а)?','',"Who did you hear that [from]?","Who told you?",'',''],
- ['Для кого этот торт?','',"Who is this cake [for]?","Who's the cake for?",'',''],
  ['Для чего эта кнопка?','',"What is this button [for]?","What's this button for?",'',''],
  ['О чём эта книга?','',"What is this book [about]?","What's the book about?",'',''],
  ['От кого эта открытка?','',"Who is this card [from]?","Who's the card from?",'',''],
- ['Откуда она?','',"Where is she [from]?","Where's she from?",'',''],
  ['Из какой ты страны?','',"What country are you [from]?","Where are you from?",'From what country are you?','Как Where are you from, только вместо where стоит what country.'],
  ['На какой улице ты живёшь?','',"What street do you live [on]?",'','','I live on Maple Street. «На улице» по-английски on.'],
  ['В какой гостинице вы остановились?','',"What hotel are you staying [at]?","Which hotel are you staying at?",'',''],
- ['В какую школу ты ходил(а)?','',"What school did you go [to]?",'','',''],
  ['Зачем?',"Вам говорят: I'm going to the bank.","What [for]?","Why?",'','Дословно: для чего. Предлог и здесь идёт после вопросительного слова.'],
  ['С кем?',"Вам говорят: I'm going to the theater tonight.","Who [with]?","With who?",'','Говорят и так, и так. Who with? построен как полный вопрос: сначала who, потом with.']
 ];
 
-const KEY='bz-predlog-v-konce-v1';
+const KEY='bz-predlog-v-konce-v2';
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.order)&&s.order.every(i=>Q[i]))return s}catch(e){}return null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
@@ -257,7 +249,7 @@ function pickVoice(){if(!canSpeak)return;const vs=speechSynthesis.getVoices();co
 if(canSpeak){try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
 function speak(text,btn){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;if(voice)u.voice=voice;
   if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)}catch(e){}}
-/* Голос Артёма: audio/01.mp3 … 30.mp3 в порядке массива Q. Если файл не загрузился, читает голос браузера. */
+/* Голос Артёма: audio/01.mp3 … 22.mp3 в порядке массива Q. Если файл не загрузился, читает голос браузера. */
 /* Один общий плеер на все фразы: iPhone ограничивает число плееров, с 40 отдельными звук пропадал. */
 const player=new Audio();player.preload='auto';let cur=player;
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
